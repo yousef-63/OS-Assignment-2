@@ -1,0 +1,27 @@
+Code Example:
+#include <stdio.h> so that we can use printf()
+#include <unistd.h> linux system functions so that we can use fork() and getpid()
+int main()  starting point of a function that will return an integer
+pid_t pid = fork(); creates a child process 
+if (pid == 0) { checks if fork() returns 0
+printf("This is the child process. PID: %d\n", getpid()); displays message about child process
+} else if (pid > 0) { checks if this is a parent process if value greater than 0
+printf("This is the parent process. PID: %d\n", getpid()); displays message about parent process 
+} else { if neither conditions are true then fork() process failed
+printf("Fork failed!\n"); displays message that fork() failed
+}
+return 0; ends the function with successful termination
+}
+Task: Compile the program
+gcc process_creation.c -o process_creation compiles and executes the program
+./process_creation runs the program
+
+Job of linker is to link 2 compiled files into an executable program
+Job of loader is to load the executable file to memory and prepare it for execution
+
+void hello() { defines function called hello that doesn't return value
+printf("Hi from file1!\n"); displays message from the nano file
+void hello(); declares function defined in the nano
+hello(); calls the function from file1.c
+gcc file1.c file2.c -o output_program compiles and links the 2 files into one excecutable
+./output_program runs the program
