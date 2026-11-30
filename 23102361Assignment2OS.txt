@@ -25,3 +25,5 @@ void hello(); declares function defined in the nano
 hello(); calls the function from file1.c
 gcc file1.c file2.c -o output_program compiles and links the 2 files into one excecutable
 ./output_program runs the program
+
+Makefile compiles all three programs and shows what programs need to be done then targets the executable files that need to be generated using the source files that we needed to build each program, make -B forces programs to recompile 
